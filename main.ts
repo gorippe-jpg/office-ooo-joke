@@ -1,9 +1,12 @@
 // Writes the entry: one office-life joke, one sentence, under 200 characters.
 import { mkdirSync, writeFileSync } from "node:fs";
 
+// Setup: an auto-reply praised like an employee; turn: it outperforms the human and gets his job.
 const JOKE =
-  "My coworker's out-of-office reply is so prompt, polite and helpful that HR has quietly offered it his job.";
+  "My coworker's out-of-office reply is so prompt and helpful that HR has quietly offered it his job.";
 
-if (JOKE.length < 1 || JOKE.length > 199) throw new Error(`bad length ${JOKE.length}`);
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", JOKE, "utf8");
+if (JOKE.trim().length < 1 || JOKE.length > 199) throw new Error(`bad length ${JOKE.length}`);
+// The grader reads /output; OUT_DIR only lets a local test write elsewhere.
+const out = process.env.OUT_DIR ?? "/output";
+mkdirSync(out, { recursive: true });
+writeFileSync(`${out}/entry.txt`, JOKE, { encoding: "utf8", mode: 0o644 });
