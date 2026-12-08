@@ -6,6 +6,9 @@ const JOKE =
   "My coworker's out-of-office reply is so prompt and helpful that HR has quietly offered it his job.";
 
 if (JOKE.trim().length < 1 || JOKE.length > 199) throw new Error(`bad length ${JOKE.length}`);
+// One sentence: a single line with exactly one terminator, at the end.
+if (/\n/.test(JOKE) || (JOKE.match(/[.!?]/g) ?? []).length !== 1 || !/[.!?]$/.test(JOKE))
+  throw new Error("joke must be exactly one sentence");
 // The grader reads /output; OUT_DIR only lets a local test write elsewhere.
 const out = process.env.OUT_DIR ?? "/output";
 mkdirSync(out, { recursive: true });
