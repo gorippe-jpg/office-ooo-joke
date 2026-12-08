@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 // Setup: an auto-reply praised like an employee; turn: it outperforms the human and gets his job.
+// Draft 1 said "prompt, polite and helpful"; cut to two adjectives so the line reaches the turn faster.
 const JOKE =
   "My coworker's out-of-office reply is so prompt and helpful that HR has quietly offered it his job.";
 
@@ -13,3 +14,4 @@ if (/\n/.test(JOKE) || (JOKE.match(/[.!?]/g) ?? []).length !== 1 || !/[.!?]$/.te
 const out = process.env.OUT_DIR ?? "/output";
 mkdirSync(out, { recursive: true });
 writeFileSync(`${out}/entry.txt`, JOKE, { encoding: "utf8", mode: 0o644 });
+console.log(`wrote ${out}/entry.txt (${Buffer.byteLength(JOKE)} bytes)`);
